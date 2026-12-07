@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The components moved from `openrois.components.kachaka` to `openrois_adapter_kachaka.components`, so the
+  distribution has one import root, `openrois_adapter_kachaka`, and installs nothing under the `openrois`
+  namespace, which is left to the packages of the OpenRoIS monorepo. Code that imports
+  the components must use the new path; the old one is gone. The `openrois-adapter-kachaka`
+  command and `adapter.yaml` do not change.
+
 ## [0.1.0a1] - 2026-11-11
 
 The first release. The components pass their tests against the fake robot that comes

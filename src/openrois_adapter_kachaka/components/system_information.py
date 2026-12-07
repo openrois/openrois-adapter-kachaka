@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from openrois.components.core import Component, component, query
 from openrois.interfaces.components import SYSTEM_INFORMATION_PROFILE
 
-from openrois.components.kachaka.connection import KachakaConnection
+from openrois_adapter_kachaka.components.connection import KachakaConnection
 
 if TYPE_CHECKING:
     from kachaka_api.generated import kachaka_api_pb2 as pb2

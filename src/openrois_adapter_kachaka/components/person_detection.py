@@ -50,7 +50,7 @@ from openrois.components.core import Component, command, component, event
 from openrois.interfaces.common import ComponentStatus
 from openrois.interfaces.components import PERSON_DETECTION_PROFILE
 
-from openrois.components.kachaka.connection import KachakaConnection
+from openrois_adapter_kachaka.components.connection import KachakaConnection
 
 if TYPE_CHECKING:
     from kachaka_api.generated import kachaka_api_pb2 as pb2

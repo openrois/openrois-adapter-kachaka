@@ -36,14 +36,14 @@ from openrois.engine import Engine, WsClient
 from openrois.engine.config import AdapterConfig, ConfigError, load_adapter_config
 from pydantic import BaseModel, ConfigDict, Field
 
-from openrois.components.kachaka import (
+from openrois_adapter_kachaka.components import (
     KachakaConnection,
     KachakaMove,
     KachakaNavigation,
     KachakaPersonDetection,
     KachakaSystemInformation,
 )
-from openrois.components.kachaka.connection import parse_address
+from openrois_adapter_kachaka.components.connection import parse_address
 
 __all__ = [
     "DESCRIPTION",

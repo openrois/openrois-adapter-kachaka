@@ -9,8 +9,8 @@ from typing import Any
 import pytest
 from kachaka_api.generated import kachaka_api_pb2 as pb2
 
-from openrois.components.kachaka import KachakaConnection, KachakaMove, KachakaNavigation
-from openrois.components.kachaka.move import (
+from openrois_adapter_kachaka.components import KachakaConnection, KachakaMove, KachakaNavigation
+from openrois_adapter_kachaka.components.move import (
     LINE_TOLERANCE,
     MAX_DISTANCE,
     MAX_ORIENTATION,

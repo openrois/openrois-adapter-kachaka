@@ -41,7 +41,7 @@ from openrois.components.core import CommandFailed, Component, command, componen
 from openrois.interfaces.components import NAVIGATION_PROFILE
 from openrois.interfaces.service import CompletedStatus
 
-from openrois.components.kachaka.connection import CommandPreempted, KachakaConnection
+from openrois_adapter_kachaka.components.connection import CommandPreempted, KachakaConnection
 
 if TYPE_CHECKING:
     from kachaka_api.generated import kachaka_api_pb2 as pb2

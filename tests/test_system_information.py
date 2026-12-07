@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 
 from openrois.interfaces.common import ComponentStatus
 
-from openrois.components.kachaka import KachakaConnection, KachakaSystemInformation
+from openrois_adapter_kachaka.components import KachakaConnection, KachakaSystemInformation
 from openrois_adapter_kachaka.fake_robot import FakeKachaka
 from tests.conftest import Host, Robot
 
