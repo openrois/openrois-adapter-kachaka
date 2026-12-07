@@ -56,11 +56,10 @@ Issues = "https://github.com/openrois/openrois-adapter-kachaka/issues"
 [project.scripts]
 openrois-adapter-kachaka = "openrois_adapter_kachaka.cli:main"
 
-# openrois and openrois.components are namespace packages shared with the other OpenRoIS
-# distributions, so this one ships only openrois/components/kachaka/, next to the
-# adapter process.
+# One import root, openrois_adapter_kachaka, with the components in its components
+# subpackage. The openrois namespace is left to the packages of the OpenRoIS monorepo.
 [tool.hatch.build.targets.wheel]
-packages = ["src/openrois", "src/openrois_adapter_kachaka"]
+packages = ["src/openrois_adapter_kachaka"]
 
 [tool.hatch.build.targets.sdist]
 include = [

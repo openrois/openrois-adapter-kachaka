@@ -295,10 +295,10 @@ The adapter reconnects to the gateway whenever the connection drops. Ctrl+C stop
 
 ## Layout
 
-- `src/openrois/components/kachaka/`: the components and their shared connection,
-  imported as `openrois.components.kachaka`.
 - `src/openrois_adapter_kachaka/`: the adapter command, one process per robot, and
   `fake_robot`, a simulated Kachaka that serves the Kachaka gRPC API on this machine.
+- `src/openrois_adapter_kachaka/components/`: the components and their shared connection,
+  imported as `openrois_adapter_kachaka.components`.
 
 ## Development
 

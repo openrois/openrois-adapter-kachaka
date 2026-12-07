@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
 
 import openrois.components.core
 
-import openrois.components.kachaka
 import openrois_adapter_kachaka
+import openrois_adapter_kachaka.components
 
 # Run in a fresh interpreter: a finder first on sys.meta_path refuses grpc and kachaka_api,
 # so any import of them, direct or through another module, fails.
@@ -22,15 +23,16 @@ class Refuse:
         return None
 
 sys.meta_path.insert(0, Refuse())
-import openrois.components.kachaka
+import openrois_adapter_kachaka.components
 import openrois_adapter_kachaka
 print(sorted(m for m in sys.modules if m.split(".")[0] in ("grpc", "kachaka_api")))
 """
 
 
-def test_components_share_the_openrois_namespace() -> None:
-    """openrois.components.kachaka sits next to openrois.components.core."""
-    assert openrois.components.kachaka.__name__ == "openrois.components.kachaka"
+def test_components_live_under_the_adapter_package() -> None:
+    """The components sit in the components subpackage; nothing ships under openrois."""
+    assert openrois_adapter_kachaka.components.__name__ == "openrois_adapter_kachaka.components"
+    assert importlib.util.find_spec("openrois.components.kachaka") is None
     assert openrois.components.core.Component is not None
 
 

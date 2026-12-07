@@ -10,18 +10,18 @@ import pytest
 from openrois.components.core import Component
 from openrois.engine.config import ConfigError
 
-from openrois.components.kachaka import (
-    KachakaConnection,
-    KachakaMove,
-    KachakaNavigation,
-    KachakaPersonDetection,
-    KachakaSystemInformation,
-)
 from openrois_adapter_kachaka import KachakaConfig, build_engine, load_config, main
 from openrois_adapter_kachaka.cli import (
     ConnectionSettings,
     NavigationSettings,
     PersonDetectionSettings,
+)
+from openrois_adapter_kachaka.components import (
+    KachakaConnection,
+    KachakaMove,
+    KachakaNavigation,
+    KachakaPersonDetection,
+    KachakaSystemInformation,
 )
 
 ROOT = Path(__file__).parent.parent

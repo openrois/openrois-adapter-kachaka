@@ -14,12 +14,12 @@ import pytest
 from kachaka_api.generated import kachaka_api_pb2 as pb2
 from kachaka_api.generated import kachaka_api_pb2_grpc as pb2_grpc
 
-from openrois.components.kachaka import (
+from openrois_adapter_kachaka.components import (
     KachakaConnection,
     KachakaNavigation,
     KachakaPersonDetection,
 )
-from openrois.components.kachaka.person_detection import Debounce
+from openrois_adapter_kachaka.components.person_detection import Debounce
 from openrois_adapter_kachaka.fake_robot import FakeKachaka
 from tests.conftest import Host, Robot
 
@@ -497,7 +497,7 @@ async def test_no_detection_yet_is_a_warning_on_the_component_only(
 async def test_detections_that_stop_are_a_warning_and_the_count_is_reported_afresh(
     host: Host, fake_robot: FakeKachaka, caplog: pytest.LogCaptureFixture
 ) -> None:
-    caplog.set_level(logging.INFO, logger="openrois.components.kachaka.person_detection")
+    caplog.set_level(logging.INFO, logger="openrois_adapter_kachaka.components.person_detection")
     fake_robot.see(persons=[0.9])
     robot = await person_detection(host, fake_robot, hold=0.1, max_age=0.4)
     assert await robot.run("person_detection", "start") == "OK"
