@@ -7,9 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0a1] - 2026-12-11
+
+The adapter for OpenRoIS 0.2, whose gateway can authenticate the adapters that connect.
+
+### Added
+
+- `OPENROIS_ADAPTER_GATEWAY_TOKEN`, the adapter's token for a gateway with
+  authentication, which the adapter sends to the gateway when it connects. It has no
+  flag, which would show it in the process list. The gateway operator creates the token
+  with `openrois-gateway auth add <name> --adapter`, for the adapter's engine id, and
+  lists further engine ids with `--engine-id`. Without the variable the adapter connects
+  as before, to a gateway without authentication.
+- The README says how to run the adapter behind a gateway with authentication, and lists
+  the token among the settings.
+
 ### Changed
 
-- The components moved from `openrois.components.kachaka` to
+- **Breaking:** `openrois-engine`, `openrois-components-core` and `openrois-interfaces`
+  0.2.0 or later, before 0.3, are required, and the `dev` extra installs
+  `openrois-gateway` 0.2.0 or later, before 0.3.
+- **Breaking:** the components moved from `openrois.components.kachaka` to
   `openrois_adapter_kachaka.components`, so the distribution has one import root,
   `openrois_adapter_kachaka`, and installs nothing under the `openrois` namespace, which
   is left to the packages of the OpenRoIS monorepo. Code that imports the components
@@ -61,3 +79,7 @@ that run showed and what is still open.
   `person_detection.max_age` seconds, the component reports WARNING and no number.
 - `python -m openrois_adapter_kachaka.fake_robot`, a stand-in that serves the Kachaka
   gRPC API on this machine, for the tests and for a try of the adapter without a robot.
+
+[unreleased]: https://github.com/openrois/openrois-adapter-kachaka/compare/v0.2.0-alpha.1...HEAD
+[0.2.0a1]: https://github.com/openrois/openrois-adapter-kachaka/releases/tag/v0.2.0-alpha.1
+[0.1.0a1]: https://github.com/openrois/openrois-adapter-kachaka/releases/tag/v0.1.0-alpha.1
