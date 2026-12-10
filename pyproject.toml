@@ -27,9 +27,9 @@ classifiers = [
 # change the component API, from breaking this release. The adapter imports pydantic and
 # websockets itself, at the engine's floors.
 dependencies = [
-    "openrois-interfaces>=0.1.0,<0.2",
-    "openrois-components-core>=0.1.0,<0.2",
-    "openrois-engine>=0.1.0,<0.2",
+    "openrois-interfaces>=0.2.0,<0.3",
+    "openrois-components-core>=0.2.0,<0.3",
+    "openrois-engine>=0.2.0,<0.3",
     "pydantic>=2.10",
     "websockets>=14.0",
 ]
@@ -43,7 +43,7 @@ dev = [
     "pytest-asyncio>=1.0",
     "mypy>=1.10",
     "ruff>=0.4",
-    "openrois-gateway>=0.1.0,<0.2",
+    "openrois-gateway>=0.2.0,<0.3",
     # The fake robot in the tests serves the Kachaka API with the same stubs.
     "kachaka-api>=3.17.5,<4",
 ]
