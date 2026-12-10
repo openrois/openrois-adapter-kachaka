@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "openrois-adapter-kachaka"
-version = "0.1.0a1"
+version = "0.2.0a1"
 description = "OpenRoIS adapter for the Preferred Robotics Kachaka: canonical RoIS components for the robot"
 readme = "README.md"
 license = "Apache-2.0"
@@ -27,9 +27,9 @@ classifiers = [
 # change the component API, from breaking this release. The adapter imports pydantic and
 # websockets itself, at the engine's floors.
 dependencies = [
-    "openrois-interfaces>=0.1.0,<0.2",
-    "openrois-components-core>=0.1.0,<0.2",
-    "openrois-engine>=0.1.0,<0.2",
+    "openrois-interfaces>=0.2.0,<0.3",
+    "openrois-components-core>=0.2.0,<0.3",
+    "openrois-engine>=0.2.0,<0.3",
     "pydantic>=2.10",
     "websockets>=14.0",
 ]
@@ -43,7 +43,7 @@ dev = [
     "pytest-asyncio>=1.0",
     "mypy>=1.10",
     "ruff>=0.4",
-    "openrois-gateway>=0.1.0,<0.2",
+    "openrois-gateway>=0.2.0,<0.3",
     # The fake robot in the tests serves the Kachaka API with the same stubs.
     "kachaka-api>=3.17.5,<4",
 ]
@@ -56,11 +56,10 @@ Issues = "https://github.com/openrois/openrois-adapter-kachaka/issues"
 [project.scripts]
 openrois-adapter-kachaka = "openrois_adapter_kachaka.cli:main"
 
-# openrois and openrois.components are namespace packages shared with the other OpenRoIS
-# distributions, so this one ships only openrois/components/kachaka/, next to the
-# adapter process.
+# One import root, openrois_adapter_kachaka, with the components in its components
+# subpackage. The openrois namespace is left to the packages of the OpenRoIS monorepo.
 [tool.hatch.build.targets.wheel]
-packages = ["src/openrois", "src/openrois_adapter_kachaka"]
+packages = ["src/openrois_adapter_kachaka"]
 
 [tool.hatch.build.targets.sdist]
 include = [

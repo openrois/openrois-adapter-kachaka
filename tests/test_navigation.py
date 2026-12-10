@@ -9,8 +9,8 @@ from typing import Any
 import pytest
 from kachaka_api.generated import kachaka_api_pb2 as pb2
 
-from openrois.components.kachaka import KachakaConnection, KachakaNavigation
-from openrois.components.kachaka.navigation import parse_pose
+from openrois_adapter_kachaka.components import KachakaConnection, KachakaNavigation
+from openrois_adapter_kachaka.components.navigation import parse_pose
 from openrois_adapter_kachaka.fake_robot import (
     CANCELLED,
     LOCATIONS,
@@ -669,7 +669,7 @@ async def test_auto_homing_none_leaves_the_robot_setting(
 async def test_auto_homing_is_set_each_time_the_robot_comes_up(
     host: Host, fake_robot: FakeKachaka, enable: bool, caplog: pytest.LogCaptureFixture
 ) -> None:
-    caplog.set_level(logging.INFO, logger="openrois.components.kachaka.navigation")
+    caplog.set_level(logging.INFO, logger="openrois_adapter_kachaka.components.navigation")
     fake_robot.auto_homing = not enable
     robot = await navigation(host, fake_robot, auto_homing=enable)
     await wait_for(lambda: fake_robot.auto_homing is enable)

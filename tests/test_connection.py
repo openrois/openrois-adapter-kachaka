@@ -14,8 +14,8 @@ from openrois.components.core import CommandFailed, Component, command, componen
 from openrois.interfaces.components import NAVIGATION_PROFILE
 from openrois.interfaces.service import CompletedStatus
 
-from openrois.components.kachaka import CommandPreempted, KachakaConnection
-from openrois.components.kachaka.connection import INSTALL_HINT, parse_address
+from openrois_adapter_kachaka.components import CommandPreempted, KachakaConnection
+from openrois_adapter_kachaka.components.connection import INSTALL_HINT, parse_address
 from openrois_adapter_kachaka.fake_robot import (
     CANCELLED,
     ERROR_CODES,
@@ -304,7 +304,7 @@ async def test_a_failed_drive_ends_the_command_with_the_title(
 async def test_errors_the_robot_reports_are_logged_once(
     host: Host, fake_robot: FakeKachaka, caplog: pytest.LogCaptureFixture
 ) -> None:
-    caplog.set_level(logging.WARNING, logger="openrois.components.kachaka.connection")
+    caplog.set_level(logging.WARNING, logger="openrois_adapter_kachaka.components.connection")
     connection = connection_to(fake_robot)
     await host({"navigation": Driver(connection)})
     fake_robot.set_errors([UNREACHABLE])
@@ -354,7 +354,7 @@ async def test_hooks_run_each_time_the_robot_comes_up(host: Host, fake_robot: Fa
 async def test_a_channel_that_stays_down_is_replaced(
     host: Host, fake_robot: FakeKachaka, caplog: pytest.LogCaptureFixture
 ) -> None:
-    caplog.set_level(logging.INFO, logger="openrois.components.kachaka.connection")
+    caplog.set_level(logging.INFO, logger="openrois_adapter_kachaka.components.connection")
     connection = connection_to(fake_robot)
     # A reconnect backoff of ten minutes: the channel would not try again in this test.
     connection._backoff_ms = 600_000

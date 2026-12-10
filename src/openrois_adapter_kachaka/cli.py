@@ -22,7 +22,9 @@ The settings come from the engine's adapter loader: the defaults of ``KachakaCon
 then ``adapter.yaml`` (named by ``--config`` or ``OPENROIS_ADAPTER_CONFIG``), then the
 ``OPENROIS_ADAPTER_*`` environment variables, then the flags. The environment and the
 flags set only the gateway URL, the engine id, the robot's address and the log level.
-Everything else comes from the file.
+The token for a gateway with authentication, ``gateway_token``, comes from
+``OPENROIS_ADAPTER_GATEWAY_TOKEN`` and has no flag, which would show it in the process
+list. Everything else comes from the file.
 """
 
 from __future__ import annotations
@@ -36,14 +38,14 @@ from openrois.engine import Engine, WsClient
 from openrois.engine.config import AdapterConfig, ConfigError, load_adapter_config
 from pydantic import BaseModel, ConfigDict, Field
 
-from openrois.components.kachaka import (
+from openrois_adapter_kachaka.components import (
     KachakaConnection,
     KachakaMove,
     KachakaNavigation,
     KachakaPersonDetection,
     KachakaSystemInformation,
 )
-from openrois.components.kachaka.connection import parse_address
+from openrois_adapter_kachaka.components.connection import parse_address
 
 __all__ = [
     "DESCRIPTION",
@@ -221,4 +223,4 @@ def main(argv: Sequence[str] | None = None) -> None:
         config.engine_id,
         config.gateway_url,
     )
-    WsClient(build_engine(config), config.gateway_url).run()
+    WsClient(build_engine(config), config.gateway_url, token=config.gateway_token).run()

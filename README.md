@@ -34,9 +34,9 @@ serves the robot's four components.
 
 ## Status
 
-Version 0.1.0a1, alpha, pre-1.0, unstable API. The four components and the adapter command
-run on the released `openrois-engine`, `openrois-components-core` and
-`openrois-interfaces`, and pass their tests against the simulated Kachaka that comes with
+Version 0.2.0a1, alpha, pre-1.0, unstable API. The four components and the adapter command
+run on OpenRoIS 0.2: `openrois-engine`, `openrois-components-core` and
+`openrois-interfaces` 0.2.0 or later, before 0.3. They pass their tests against the simulated Kachaka that comes with
 the adapter. They were also run on a Kachaka: [On a Robot](#on-a-robot) says what that run
 showed and what is still open. The settings and the behaviour may still change before
 1.0.
@@ -197,6 +197,31 @@ robot that was switched off or dropped off the network is back. The adapter and 
 robot start in any order. Two adapters with different engine ids put two robots behind
 one gateway.
 
+### Gateway with Authentication
+
+Authentication on the gateway is optional and off by default. A gateway started with an
+auth file accepts an adapter only with a token of its own, which the gateway operator
+creates for the adapter's engine id:
+
+```bash
+# On the gateway: prints the token once.
+openrois-gateway auth add kachaka --adapter
+openrois-gateway --auth-file auth.yaml
+
+# The adapter, with that token.
+export OPENROIS_ADAPTER_GATEWAY_TOKEN=<the token>
+openrois-adapter-kachaka --config adapter.yaml --robot-address 192.168.1.100
+```
+
+The token serves only the engine ids its entry lists, by default its name. So name it
+after the adapter's `engine_id`, `kachaka` by default, or list the engine id with
+`--engine-id`, for example `openrois-gateway auth add robot-1 --adapter --engine-id
+kachaka_2`. The gateway refuses an adapter whose engine id its token does not list.
+
+The token comes from `OPENROIS_ADAPTER_GATEWAY_TOKEN` and has no flag, which would show it
+in the process list. `gateway_token` in `adapter.yaml` also works, but the token then ends
+up wherever the file goes.
+
 ### The Settings Files
 
 The repository and the source distribution ship both files. `adapter.yaml`, for a
@@ -266,7 +291,8 @@ person_detection:
 
 The settings come from `adapter.yaml`, named by `--config` or `OPENROIS_ADAPTER_CONFIG`.
 The four settings at the top can also come from the environment or a flag, which win
-over the file:
+over the file. The token for a gateway with authentication comes from the environment
+only:
 
 | Setting | Flag | Environment | Default | What it is |
 |---------|------|-------------|---------|------------|
@@ -274,6 +300,7 @@ over the file:
 | `engine_id` | `--engine-id` | `OPENROIS_ADAPTER_ENGINE_ID` | `kachaka` | The engine id, the first part of every ref |
 | `robot_address` | `--robot-address` | `OPENROIS_ADAPTER_ROBOT_ADDRESS` | none | The robot's IP address or host name, with `:port` when the port is not 26400 |
 | `log_level` | `--log-level` | `OPENROIS_ADAPTER_LOG_LEVEL` | `info` | `debug`, `info`, `warning` or `error` |
+| `gateway_token` | none | `OPENROIS_ADAPTER_GATEWAY_TOKEN` | none | The adapter's token, for a gateway with authentication. See [Gateway with Authentication](#gateway-with-authentication) |
 
 The others are only in the file:
 
@@ -295,10 +322,10 @@ The adapter reconnects to the gateway whenever the connection drops. Ctrl+C stop
 
 ## Layout
 
-- `src/openrois/components/kachaka/`: the components and their shared connection,
-  imported as `openrois.components.kachaka`.
 - `src/openrois_adapter_kachaka/`: the adapter command, one process per robot, and
   `fake_robot`, a simulated Kachaka that serves the Kachaka gRPC API on this machine.
+- `src/openrois_adapter_kachaka/components/`: the components and their shared connection,
+  imported as `openrois_adapter_kachaka.components`.
 
 ## Development
 
@@ -312,7 +339,7 @@ mypy
 pytest
 ```
 
-A tag such as `v0.1.0-alpha.1` releases the version of `pyproject.toml`, 0.1.0a1, to
+A tag such as `v0.2.0-alpha.1` releases the version of `pyproject.toml`, 0.2.0a1, to
 PyPI, and then creates the GitHub release with its section of the changelog.
 
 ## License

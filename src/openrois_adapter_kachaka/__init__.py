@@ -1,6 +1,6 @@
 """The OpenRoIS adapter process for the Preferred Robotics Kachaka.
 
-The adapter builds an ``Engine`` with the components of ``openrois.components.kachaka``
+The adapter builds an ``Engine`` with the components of ``openrois_adapter_kachaka.components``
 for one robot and serves it to an OpenRoIS gateway with ``WsClient``. Two adapters with
 different engine ids put two robots behind one gateway. ``KachakaConfig`` holds the
 settings, which ``adapter.yaml`` gives. ``openrois_adapter_kachaka.fake_robot`` serves the

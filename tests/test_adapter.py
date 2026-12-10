@@ -10,18 +10,18 @@ import pytest
 from openrois.components.core import Component
 from openrois.engine.config import ConfigError
 
-from openrois.components.kachaka import (
+from openrois_adapter_kachaka import KachakaConfig, build_engine, cli, load_config, main
+from openrois_adapter_kachaka.cli import (
+    ConnectionSettings,
+    NavigationSettings,
+    PersonDetectionSettings,
+)
+from openrois_adapter_kachaka.components import (
     KachakaConnection,
     KachakaMove,
     KachakaNavigation,
     KachakaPersonDetection,
     KachakaSystemInformation,
-)
-from openrois_adapter_kachaka import KachakaConfig, build_engine, load_config, main
-from openrois_adapter_kachaka.cli import (
-    ConnectionSettings,
-    NavigationSettings,
-    PersonDetectionSettings,
 )
 
 ROOT = Path(__file__).parent.parent
@@ -139,6 +139,35 @@ def test_main_exits_with_2_without_a_robot_address(
         main([])
     assert exited.value.code == 2
     assert "robot_address" in capsys.readouterr().err
+
+
+def test_the_gateway_token_comes_from_the_environment_and_has_no_flag(tmp_path: Path) -> None:
+    config = load(
+        tmp_path, None, "--robot-address", ADDRESS, OPENROIS_ADAPTER_GATEWAY_TOKEN="secret"
+    )
+    assert config.gateway_token == "secret"
+    assert load(tmp_path, None, "--robot-address", ADDRESS).gateway_token is None
+    with pytest.raises(SystemExit):
+        load(tmp_path, None, "--robot-address", ADDRESS, "--gateway-token", "secret")
+
+
+def test_main_gives_the_gateway_token_to_the_client(monkeypatch: pytest.MonkeyPatch) -> None:
+    clients: list[tuple[str, str | None]] = []
+
+    class FakeClient:
+        def __init__(self, engine: object, url: str, *, token: str | None = None) -> None:
+            clients.append((url, token))
+
+        def run(self) -> None:
+            pass
+
+    monkeypatch.setattr(cli, "WsClient", FakeClient)
+    monkeypatch.delenv("OPENROIS_ADAPTER_CONFIG", raising=False)
+    monkeypatch.setenv("OPENROIS_ADAPTER_ROBOT_ADDRESS", ADDRESS)
+    monkeypatch.setenv("OPENROIS_ADAPTER_GATEWAY_URL", "ws://gateway:8765")
+    monkeypatch.setenv("OPENROIS_ADAPTER_GATEWAY_TOKEN", "secret")
+    main([])
+    assert clients == [("ws://gateway:8765", "secret")]
 
 
 def test_the_command_exits_with_2_without_a_robot_address(tmp_path: Path) -> None:
